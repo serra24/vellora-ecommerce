@@ -228,4 +228,25 @@ class Command(BaseCommand):
 
             self.stdout.write(self.style.SUCCESS(f'Populated product: {product.name} ({product.variants.count()} variants)'))
 
+        from apps.coupons.models import Coupon
+        Coupon.objects.get_or_create(
+            code='VELLORA10',
+            defaults={
+                'discount_type': Coupon.DiscountType.PERCENTAGE,
+                'discount_value': '10.00',
+                'min_order_amount': '50.00',
+                'is_active': True
+            }
+        )
+        Coupon.objects.get_or_create(
+            code='LUXURY50',
+            defaults={
+                'discount_type': Coupon.DiscountType.FIXED,
+                'discount_value': '50.00',
+                'min_order_amount': '250.00',
+                'is_active': True
+            }
+        )
+        self.stdout.write(self.style.SUCCESS('Coupons seeded: VELLORA10, LUXURY50'))
+
         self.stdout.write(self.style.SUCCESS('Catalog seed successfully completed!'))

@@ -14,6 +14,8 @@ urlpatterns = [
     # API v1 Domain Routes
     path('api/v1/', include('apps.users.urls')),
     path('api/v1/', include('apps.products.urls')),
+    path('api/v1/', include('apps.cart.urls')),
+    path('api/v1/', include('apps.orders.urls')),
 ]
 
 if settings.DEBUG:
